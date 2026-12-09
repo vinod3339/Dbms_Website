@@ -27,7 +27,9 @@ export default function LectureDetail() {
   return (
     <div className="page narrow">
       <p className="kicker">
-        <Link to="/lectures">Sessions</Link> · Unit {unit.numeral} · {lecture.co}
+        <Link to="/lectures">Sessions</Link>
+        {unit ? ` · Unit ${unit.numeral}` : ""}
+        {lecture.co ? ` · ${lecture.co}` : ""}
       </p>
       <h1>
         Session {lecture.number}. {lecture.title}
@@ -41,17 +43,21 @@ export default function LectureDetail() {
           <dt>Reference</dt>
           <dd>{lecture.reference}</dd>
         </div>
-        <div>
-          <dt>Outcome</dt>
-          <dd>{lecture.co}</dd>
-        </div>
+        {lecture.co && (
+          <div>
+            <dt>Outcome</dt>
+            <dd>{lecture.co}</dd>
+          </div>
+        )}
       </dl>
       <p className="lede">{lecture.summary}</p>
-      <p>
-        <Link className="btn" to={`/study/${unit.id}`}>
-          Unit {unit.numeral} study note
-        </Link>
-      </p>
+      {unit && (
+        <p>
+          <Link className="btn" to={`/study/${unit.id}`}>
+            Unit {unit.numeral} study note
+          </Link>
+        </p>
+      )}
       <nav className="pager" aria-label="Adjacent sessions">
         {previous ? (
           <Link to={`/lectures/${previous.slug}`}>← Session {previous.number}</Link>

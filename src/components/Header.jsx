@@ -5,7 +5,7 @@ import { course } from "../data/course";
 const links = [
   { to: "/", label: "Home", end: true },
   { to: "/schedule", label: "Schedule", match: ["/schedule", "/lectures", "/study"] },
-  { to: "/assignments", label: "Assignments", match: ["/assignments", "/laboratory", "/projects"] },
+  { to: "/assignments", label: "Assignments", match: ["/assignments", "/projects"] },
   { to: "/info", label: "Course Info", match: ["/info", "/syllabus", "/announcements"] },
 ];
 

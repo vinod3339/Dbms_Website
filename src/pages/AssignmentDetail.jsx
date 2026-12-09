@@ -21,19 +21,55 @@ export default function AssignmentDetail() {
   }
 
   const unit = unitById(assignment.unit);
+  const outcomes = assignment.outcomes ?? [];
 
   return (
     <div className="page narrow">
       <p className="kicker">
-        <Link to="/assignments">Assignments</Link> · {assignment.id} · Unit {unit.numeral} ·{" "}
-        {assignment.outcomes.join(", ")}
+        <Link to="/assignments">Assignments</Link> · {assignment.id}
+        {unit ? ` · Unit ${unit.numeral}` : ""}
+        {outcomes.length > 0 ? ` · ${outcomes.join(", ")}` : ""}
       </p>
-      <p>
-        <a className="btn secondary" href={assignment.href} download>
-          Download markdown
-        </a>
-      </p>
-      <MarkdownFile src={assignment.href} />
+      {assignment.pdf ? (
+        <>
+          <h1>{assignment.title}</h1>
+          <p className="lede">{assignment.brief}</p>
+          <p className="actions">
+            <a className="btn" href={assignment.pdf} target="_blank" rel="noreferrer">
+              Open PDF
+            </a>
+            <a className="btn secondary" href={assignment.pdf} download>
+              Download PDF
+            </a>
+          </p>
+          <iframe
+            src={assignment.pdf}
+            title={assignment.pdfLabel || assignment.title}
+            style={{
+              width: "100%",
+              height: "75vh",
+              border: "1px solid var(--line)",
+              borderRadius: "8px",
+              marginTop: "1rem",
+            }}
+          />
+        </>
+      ) : assignment.href ? (
+        <>
+          <p>
+            <a className="btn secondary" href={assignment.href} download>
+              Download markdown
+            </a>
+          </p>
+          <MarkdownFile src={assignment.href} />
+        </>
+      ) : (
+        <>
+          <h1>{assignment.title}</h1>
+          <p className="lede">{assignment.brief}</p>
+          <p className="muted">The detailed assignment sheet will be posted soon.</p>
+        </>
+      )}
     </div>
   );
 }

@@ -30,16 +30,25 @@ export default function StudyNote() {
         {unit.hours ? ` · ${unit.hours} hours` : ""}
       </p>
       <p className="actions">
-        <a className="btn secondary" href={unit.note} download>
-          Download markdown
-        </a>
+        {unit.note && (
+          <a className="btn secondary" href={unit.note} download>
+            Download markdown
+          </a>
+        )}
         {unit.official && (
           <Link className="btn secondary" to={`/lectures?unit=${unit.id}`}>
             Sessions {unit.sessions[0]}–{unit.sessions[1]}
           </Link>
         )}
       </p>
-      <MarkdownFile src={unit.note} />
+      {unit.note ? (
+        <MarkdownFile src={unit.note} />
+      ) : (
+        <>
+          <h1>{unit.title}</h1>
+          <p className="muted">Study notes for this unit will be posted soon.</p>
+        </>
+      )}
       <nav className="pager" aria-label="Adjacent notes">
         {previous ? <Link to={`/study/${previous.id}`}>← {previous.title}</Link> : <span />}
         {next ? <Link to={`/study/${next.id}`}>{next.title} →</Link> : <span />}

@@ -8,6 +8,9 @@ export const assignments = [
     href: null,
     pdf: publicUrl("/materials/assignments/DBMS_Lab_Task_Git_GitHub_VSCode.pdf"),
     pdfLabel: "Git, GitHub & VS Code Guide (PDF)",
+    sheetUrl:
+      "https://docs.google.com/spreadsheets/d/1XcZzMEYT1bB2q4BpWmwV_LPQELfoAPNHm7-0dNUt104/edit?gid=0#gid=0",
+    sheetLabel: "Student Sheet (Google Sheets)",
     brief:
       "This assignment is to ensure that you have Git and GitHub set up on your system. You will need to install Git, create a GitHub account, and create a new repository. This will be the foundation for all future assignments and submissions.",
   },

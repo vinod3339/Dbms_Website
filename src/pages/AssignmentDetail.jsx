@@ -41,6 +41,16 @@ export default function AssignmentDetail() {
             <a className="btn secondary" href={assignment.pdf} download>
               Download PDF
             </a>
+            {assignment.sheetUrl && (
+              <a
+                className="btn secondary"
+                href={assignment.sheetUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {assignment.sheetLabel || "Open Google Sheet"}
+              </a>
+            )}
           </p>
           <iframe
             src={assignment.pdf}

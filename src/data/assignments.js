@@ -23,7 +23,17 @@ export const assignments = [
     pdfLabel: "ER Diagram Design Guide (PDF)",
     brief:
       "This assignment is to practice designing an Entity-Relationship (ER) diagram using Draw.io. You will be given a scenario and you need to create an ER diagram that represents the entities, relationships, and attributes.",
-  }
+  },
+  {
+    id: "Assignment-3",
+    slug: "oracle-26ai-users-roles-privileges",
+    title: "Oracle Database 26ai: Installation, Users, Roles & Privileges",
+    href: null,
+    pdf: publicUrl("/materials/assignments/Oracle_26ai_Users_Roles_Privileges_Lab.pdf"),
+    pdfLabel: "Oracle 26ai Lab Guide (PDF)",
+    brief:
+      "Install Oracle AI Database 26ai Free and Oracle SQL Developer, connect to the pluggable database (FREEPDB1), and practice creating users and roles, granting and revoking system and object privileges, and verifying access.",
+  },
 ];
 
 export function assignmentBySlug(slug) {
